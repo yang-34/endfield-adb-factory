@@ -1,0 +1,3 @@
+Pillow>=10.0.0
+# Optional: needed only for video keyframe extraction (`adb_ui.py extract-frames`)
+opencv-python-headless>=4.8.0

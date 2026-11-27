@@ -1,0 +1,13 @@
+{
+  "name": "endfield-adb-factory",
+  "displayName": "Endfield ADB Factory",
+  "version": "0.1.0",
+  "author": "yang-34",
+  "repository": "https://github.com/yang-34/endfield-adb-factory",
+  "description": "Pure-vision + standard ADB agent skill and toolkit for importing and deploying Arknights: Endfield (明日方舟：终末地) factory blueprints on Android.",
+  "suggestedPrompts": [
+    "根据这个视频和蓝图码，用 ADB 帮我在手机上全自动部署终末地基建蓝图并完成产线验收",
+    "先检查当前手机的 ADB 连接状态，帮我把这些终末地蓝图码无损导入共享蓝图库",
+    "连接当前基建蓝图外围的气泵/水泵管道与供电桩，并核验供应端口开始正常生产"
+  ]
+}

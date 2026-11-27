@@ -1,0 +1,97 @@
+# endfield-adb-factory
+
+纯视觉识别 + 标准 ADB 驱动的《明日方舟：终末地》基建蓝图全自动部署 **Agent Skill / Plugin**。
+
+> Pure-vision + standard ADB AI agent skill for importing and deploying *Arknights: Endfield* factory blueprints on Android — **no root, no memory injection, no game file modification**.
+
+---
+
+## 核心特性 (Features)
+
+- **零侵入全自动触控**：仅使用标准 ADB `screencap` 与系统输入事件（类似 MAA / MaaEnd 的视觉+触控模型），不修改任何游戏文件或内存。
+- **Android 10–16 无损剪贴板注入 (`ClipSet.dex`)**：解决中文输入法下 `adb shell input text` 吞掉蓝图码字符（尤其是 `0`/`1`）的痛点，配合游戏内原生「粘贴」按钮 100% 无损导入蓝图码。
+- **单事件流长按拖拽 (`TouchDrag.dex`)**：通过 `IInputManager.injectInputEvent` 保持连续 `downTime`，解决原生 `adb input draganddrop` 误触成平移地图的问题，稳定实现「批量框选收纳」与「管道端点拖动」。
+- **高精度网格截图 + 局部裁剪 (`cap` / `crop`)**：自动叠加以 `200px`/`100px`（`crop` 支持 `50px`）为单位的坐标系网格，精准对齐 `水泵`、`气体收集泵`、`多口暗管入口` 及浮层 `X / 🔄 / ✓` 按钮。
+- **避坑经验固化 (`references/endfield_playbooks.md`)**：包含 `KEYCODE_R (46)` 旋转建筑、防全面屏侧边栏误触 (`x >= 120`)、无线 ADB 断连自动重连、管道正交直插与 2 格防误并线、设备图标排障表等实战经验。
+- **攻略视频关键帧抽取 (`extract-frames`)**：可直接从本地攻略视频抽取关键时间戳截图，辅助 AI 对照外围管线与供电桩布局。
+
+---
+
+## 目录结构 (Repository Layout)
+
+```text
+endfield-adb-factory/
+├── plugin.json                              # Antigravity Plugin 清单（也可单独抽取 skills/）
+├── requirements.txt                         # Python 依赖（Pillow + 可选 opencv-python-headless）
+├── LICENSE                                  # MIT License
+└── skills/
+    └── endfield-adb-factory/
+        ├── SKILL.md                         # AI Agent 标准执行 SOP（6 阶段全流程）
+        ├── references/
+        │   └── endfield_playbooks.md        # 终末地移动端基建操作细则与排障指南
+        └── scripts/
+            ├── adb_ui.py                    # 统一视觉+ADB CLI（支持多设备防误触 & 无线自动重连）
+            ├── build_dex.py                 # 跨平台编译 ClipSet.dex / TouchDrag.dex
+            └── android/
+                ├── ClipSet.java             # 系统剪贴板设置助手源码
+                └── TouchDrag.java           # 单流长按拖拽助手源码
+```
+
+---
+
+## 环境要求 (Prerequisites)
+
+1. **Python 3.9+** 与依赖库：
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **ADB (`platform-tools`)**：确保终端可执行 `adb devices`，目标 Android 手机已开启「USB 调试」（使用无线调试需先 `adb connect <IP:PORT>`；部分机型如 ColorOS / HyperOS / OriginOS 需开启「USB 调试（安全设置）」以允许模拟点击与输入）。
+3. **JDK 11+ 与 Android SDK Build-Tools**（仅首次编译 `clipset.dex` / `touchdrag.dex` 需要）：工具会按 `JAVA_HOME`、`ANDROID_HOME` / `ANDROID_SDK_ROOT` 与常见安装路径自动查找 `javac`、`android.jar` 和 `d8`。
+
+---
+
+## 快速上手 (Quick Start)
+
+### 1. 作为 AI Agent Skill / Plugin 安装
+- **Antigravity IDE**：将本仓库目录链接或复制到 `~/.gemini/config/plugins/endfield-adb-factory/`，或仅将 `skills/endfield-adb-factory/` 放到你的工作区 `.agents/skills/` 下。
+- **Claude Code / Codex / Cursor / Gemini CLI**：将 `skills/endfield-adb-factory/` 复制到对应 Agent 的 `skills/` 目录中即可按 `SKILL.md` 触发。
+
+### 2. 命令行直接体验工具链
+```bash
+# 查看已连接设备（多设备时必须通过 -s 指定目标，工具会拒绝盲猜设备）
+python skills/endfield-adb-factory/scripts/adb_ui.py devices
+
+# 初始化：备份手机熄屏时间、编译并推送 clipset.dex 与 touchdrag.dex
+python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE_SERIAL_OR_IP> setup --timeout-ms 600000
+
+# 截屏并生成带坐标网格的图片（输出在 ./.work/）
+python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE_SERIAL_OR_IP> cap screen01
+
+# 局部放大裁剪（50px 精细网格）
+python skills/endfield-adb-factory/scripts/adb_ui.py crop screen01 1200 500 2200 1000 detail 50
+
+# 无损写入蓝图码到手机剪贴板（切勿带前后空格或换行）
+python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE_SERIAL_OR_IP> clip "YOUR_BLUEPRINT_CODE"
+
+# 完成后清理手机临时 .dex 文件并自动恢复原始熄屏时间
+python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE_SERIAL_OR_IP> cleanup
+```
+
+---
+
+## 向 AI 助手发起任务的提示词示例 (Example Prompt)
+
+```text
+请使用 endfield-adb-factory 技能，通过 ADB 在设备 <你的设备序列号或IP:端口> 上全自动部署这份终末地基建蓝图（仅使用纯视觉识别 + 标准 ADB 触控，不动游戏文件）：
+- 参考视频：<本地视频路径>
+- 蓝图码：
+  1. 一阶段：EF01...
+  2. 二阶段：EF01...
+请先核对前置解锁/电量/设备数量，导入全部蓝图码，再部署一阶段并接通外围管道与供电，最后确认供应端口进入「生产中」且进度条增长。
+```
+
+---
+
+## 免责声明 (Disclaimer)
+
+本项目仅封装标准 Android ADB 调试接口（`screencap` 与 `input`）以及系统剪贴板辅助脚本，不包含任何游戏解包、注入、内存读写或 Hook 代码。请用户在遵守对应游戏服务条款与本地法规的前提下合理使用。

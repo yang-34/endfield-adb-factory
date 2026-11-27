@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime artifacts & compiled Android helpers
+.work/
+.work_test/
+work/
+*.dex
+*.class
+
+# Captured screenshots & video frames
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# OS artifacts
+.DS_Store
+Thumbs.db
