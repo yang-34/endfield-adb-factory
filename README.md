@@ -17,6 +17,22 @@
 
 ---
 
+## 实测效果展示 (Real-Device Deployment Showcase)
+
+以下截图均来自真机纯视觉识别 + 标准 ADB 全自动施工现场（已裁剪底部 UID 栏），完整展示了 **武陵・旧水坝工业区（一阶段）** 从零接线到稳定出货的过程：
+
+| 1. 左侧 4 条息壤气并行接入（互不交叉） | 2. 底部 5 路河道水管 + AI 自动发现并补建左侧供电桩 |
+| :---: | :---: |
+| ![4 parallel Xirang gas pipes](docs/images/01_gas_pipes.jpg) | ![5 water pipes and auto-added left power pylon](docs/images/02_water_and_overview.jpg) |
+| 4 座气体收集泵按独立通道正交接入 `多口暗管入口`，消除全部断连红标。 | 5 路河道水泵 1 对 1 零交叉接入蓝图；AI 巡检发现最左种植机缺电（🔌）并自动在旁补放 `息壤供电桩`。 |
+
+| 3. `重建供应端口` 进入「生产中」且进度持续递增 | 4. 50px 局部裁剪网格视觉定位示例 (`crop`) |
+| :---: | :---: |
+| ![Supply port producing and progress advancing](docs/images/03_supply_producing.jpg) | ![Fine 50px coordinate grid crop](docs/images/04_grid_crop_demo.jpg) |
+| `铜封明晦元件` 持续入仓，建设进度从停滞的 `5720/20000` 实时爬升至 `5990/20000`。 | 遇到密集管口或浮层 `X / 🔄 / ✓` 按钮时自动局部裁剪，杜绝整图估算误差。 |
+
+---
+
 ## 目录结构 (Repository Layout)
 
 ```text
@@ -88,6 +104,21 @@ python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE_SERIAL_OR_IP> cl
   1. 一阶段：EF01...
   2. 二阶段：EF01...
 请先核对前置解锁/电量/设备数量，导入全部蓝图码，再部署一阶段并接通外围管道与供电，最后确认供应端口进入「生产中」且进度条增长。
+```
+
+---
+
+## English Quick Start
+
+**endfield-adb-factory** is a pure-vision + standard ADB agent skill and plugin for *Arknights: Endfield* that lets an AI agent inspect screenshots with coordinate grids, import factory blueprint codes losslessly via `ClipSet.dex`, clear old setups via `TouchDrag.dex`, wire orthogonal gas/water pipes and power pylons, and verify live production — without touching game binaries or memory.
+
+```bash
+pip install -r requirements.txt
+# 1) Check connected Android devices (requires USB/Wireless Debugging)
+python skills/endfield-adb-factory/scripts/adb_ui.py devices
+# 2) Build & push ClipSet.dex / TouchDrag.dex and back up screen timeout
+python skills/endfield-adb-factory/scripts/adb_ui.py -s <DEVICE> setup --timeout-ms 600000
+# 3) Copy skills/endfield-adb-factory/ into your AI agent's skills/ directory and prompt it with your blueprint codes
 ```
 
 ---

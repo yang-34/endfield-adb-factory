@@ -16,6 +16,10 @@ work/
 *.jpg
 *.jpeg
 *.webp
+!docs/
+!docs/images/
+!docs/images/*.jpg
+!docs/images/*.png
 
 # OS artifacts
 .DS_Store
