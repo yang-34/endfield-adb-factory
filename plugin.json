@@ -1,7 +1,7 @@
 {
   "name": "endfield-adb-factory",
   "displayName": "Endfield ADB Factory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "yang-34",
   "repository": "https://github.com/yang-34/endfield-adb-factory",
   "description": "Pure-vision + standard ADB agent skill and toolkit for importing and deploying Arknights: Endfield (明日方舟：终末地) factory blueprints on Android.",
