@@ -61,6 +61,9 @@ Field-tested mechanics, guardrails, and coordinate heuristics for deploying *Ark
 7. **`收纳` vs `收纳整条产线`, and 1-Tile Shift + `管道汇流器` Merge Pattern**:
    - In a pipe tile's modal, `收纳` stashes only **one tile** (safe for trimming 1–2 elbow stubs while keeping the upstream line intact), whereas `收纳整条产线` stashes the entire connected segment at once (verify `总长度` first—great for clearing a dead severed run cleanly).
    - When adjacent upstream machines leave `< 1` full grid tile between corners (`< ~60–64px`), forcing a merger into that narrow gap fails. Instead, shift a downstream `废料处理机` by 1 tile onto open bank/grass, rotate its inlet toward the open corridor (`▲`), and snap a `管道汇流器` (`↑`) directly onto its mouth to merge two smelters cleanly with zero crossings.
+8. **Conveyor/Pipe Straightening (`裁弯取直`) to Free `2×2` Pylon Pockets & Outer Pier Pylons**:
+   - When a `2×2` `息壤供电桩` cannot fit beside an unpowered machine (e.g., `配件机 #2`) because of stair-stepped/zig-zag belts or multi-bend detour loops, do not force pylons into sub-2-tile gaps or wrap complex outer arches around them. Instead, enter `//批量选择模式`, box-select (`longdrag`) and stash only the zig-zag/detour segment, re-pull a clean 90° L-turn hugging the outer edge, and drop the `息壤供电桩` cleanly into the newly freed `2×2` grass pocket.
+   - `息壤供电桩` can also be placed on outer concrete piers outside the yellow sub-zone border to cover southern peripheral machines (`种植机`/`采种机`) with a single pylon.
 
 ---
 
